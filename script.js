@@ -101,24 +101,35 @@ window.addEventListener("scroll", () => {
   });
 });
 
-// Form submission handler
-const contactForm = document.querySelector(".contact-form form");
+// Form submission handler - Opens email client with form data
+const contactForm = document.querySelector("#contactForm");
 if (contactForm) {
   contactForm.addEventListener("submit", (e) => {
     e.preventDefault();
 
     // Get form data
-    const formData = new FormData(contactForm);
-    const data = Object.fromEntries(formData);
+    const name = contactForm.querySelector('input[name="name"]').value;
+    const email = contactForm.querySelector('input[name="email"]').value;
+    const subject =
+      contactForm.querySelector('input[name="subject"]').value ||
+      "Contact from Portfolio";
+    const message = contactForm.querySelector('textarea[name="message"]').value;
 
-    // Here you would typically send the data to a server
-    console.log("Form submitted:", data);
+    // Create mailto link with form data
+    const mailtoLink = `mailto:abhirajnk29@gmail.com?subject=${encodeURIComponent(
+      subject
+    )}&body=${encodeURIComponent(
+      `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`
+    )}`;
 
-    // Show success message (you can customize this)
-    alert("Thank you for your message! I will get back to you soon.");
+    // Open email client
+    window.location.href = mailtoLink;
 
     // Reset form
     contactForm.reset();
+
+    // Show confirmation
+    alert("Your email client will open. Please send the email from there.");
   });
 }
 
